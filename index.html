@@ -63,8 +63,70 @@
       <p>The original Raspberry Pi thermostat uses a three-state machine to manage heating, cooling, and off modes. It incorporates temperature sensing, GPIO button inputs, LED status indicators, a threaded LCD display, and periodic serial communication.</p>
       <p>This original implementation provides the baseline for evaluating the improvements made during the capstone.</p>
       <p><a href="https://github.com/Denis-Craig/Denis-Craig.github.io/blob/main/artifacts/solar-heating-controller/original/Thermostat.py">View original Python source</a> | <a href="artifacts/solar-heating-controller/original/Thermostat.py" download>Download source</a></p>
-      <h3>Software Design and Engineering</h3>
-      <p>Modular software architecture and separation of temperature sensing from solar heating control.</p>
+      <h3>Enhancement One: Software Design and Engineering</h3>
+      <p><a href="https://github.com/Denis-Craig/Denis-Craig.github.io/tree/main/artifacts/solar-heating-controller/enhancement-one">View enhanced source code and test scripts</a></p>
+      <h4>Artifact Description</h4>
+      <p>The original artifact was a Python thermostat prototype created during CS-350: Emerging Systems Architectures and Technologies for a Raspberry Pi test circuit. It used a three-state off, heat, and cool state machine, a single indoor temperature sensor, LEDs, an LCD, buttons, and serial reporting. For this milestone, I retained the Raspberry Pi interface while evolving the prototype into a solar chamber controller that coordinates indoor and chamber temperature readings.</p>
+      <h4>Reason for Inclusion and Enhancement</h4>
+      <p>I selected this artifact because it demonstrates how an existing hardware-control program can be improved through software design rather than simply extended with additional code. The original thermostat already contained a state machine and physical I/O, which made it a useful foundation for demonstrating modularity, error handling, testing, and decisions that balance normal operation with safe failure behavior.</p>
+      <p>The enhancement replaces the original heat and cool workflow with an off and on solar controller. A dedicated SolarController class calculates a commanded baffle position of 0, 25, 50, or 75 percent from the difference between chamber and indoor temperatures. A TemperatureSensor class owns Fahrenheit conversion and handles RuntimeError, OSError, ValueError, and non-finite readings by returning None. This separation gives each class one clear responsibility and makes the decision rules independently testable.</p>
+      <p>The enhanced controller also improves operational feedback. The red LED indicates that solar heating is enabled, and the blue LED indicates an open baffle. The LCD alternates between the indoor temperature and solar-controller status. The program now reports serial status every 60 seconds regardless of whether solar heating is on or off, allowing a monitoring system to distinguish a disabled controller from a missing report.</p>
+      <h4>Course Outcome Progress</h4>
+      <p>This enhancement demonstrates substantial progress toward the software engineering and design outcome: using well-founded techniques, skills, and tools to implement computing solutions that deliver value and meet an industry-specific goal. The artifact applies encapsulation through separate controller and sensor classes, uses a state machine to represent controller state, and adds focused test scripts for temperature handling and baffle-position decisions. It also supports the program outcome concerning algorithms and trade-offs because the baffle thresholds are explicit, reviewable rules rather than scattered conditions.</p>
+      <p>The three-consecutive-missing-readings rule illustrates a deliberate trade-off. Closing the baffles after the first failed reading would be safer in the narrowest sense but could unnecessarily interrupt heating because DHT22 readings can fail transiently. Retaining the current baffle position for two failed scheduled readings avoids reacting to a single intermittent failure, while the third failure invokes the controller's disabled path and closes the baffles.</p>
+      <h4>Reflection on the Enhancement Process</h4>
+      <p>The most important lesson from this enhancement was that control logic and hardware access should not be mixed in the same methods. Moving baffle decisions into SolarController and sensor conversion into TemperatureSensor made the main state machine easier to read and made it possible to validate key behavior without powering on the Raspberry Pi. I also learned that a successful syntax check does not establish runtime correctness. The focused tests exposed the need to handle non-finite sensor values as well as exceptions.</p>
+      <p>A challenge was designing sensor-failure behavior that does not overreact to one invalid reading while still protecting the system. The retry counter and fail-safe disable path address that concern. Another challenge was keeping the documentation aligned with the enhanced design. I reduced outdated comments, renamed the program as a Solar Chamber Controller, grouped imports, and retained only comments that clarify a design decision or hardware purpose. At this milestone, physical verification of the three-missed-reading scenario remained a planned on-device test. The validation below establishes the behavior of the independent software modules, not physical baffle movement.</p>
+      <h4>Validation</h4>
+<table style="width:100%; border-collapse:collapse;" border="1" cellpadding="8">
+<tr>
+<td>
+<strong>Area</strong>
+</td>
+<td>
+<strong>Validation</strong>
+</td>
+<td>
+<strong>Result</strong>
+</td>
+</tr>
+<tr>
+<td>
+Temperature conversion
+</td>
+<td>
+20 C mock reading converts to 68.0 F.
+</td>
+<td>
+Passed
+</td>
+</tr>
+<tr>
+<td>
+Invalid reading handling
+</td>
+<td>
+NaN and OSError readings return None.
+</td>
+<td>
+Passed
+</td>
+</tr>
+<tr>
+<td>
+Solar controller
+</td>
+<td>
+Eight cases cover disabled operation, set point, thresholds, and missing readings.
+</td>
+<td>
+Passed
+</td>
+</tr>
+</table>
+      <p>The following focused tests were run against the enhanced modules. The results provide repeatable evidence for the software behavior that does not require Raspberry Pi hardware.</p>
+      <h4>Conclusion</h4>
+      <p>The enhanced artifact is a stronger ePortfolio example because it shows a complete design improvement: requirements were translated into modular classes, state and safety behavior were made explicit, and the critical logic was tested independently of hardware. The result is more maintainable, easier to explain, and better prepared for future physical testing.</p>
       <h3>Algorithms and Data Structures</h3>
       <p>Temperature-based staged baffle control, operating schedules, and sensor failure handling.</p>
       <h3>Databases</h3>
