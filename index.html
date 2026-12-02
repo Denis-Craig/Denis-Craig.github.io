@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Denis Craig | Computer Science Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.65 system-ui, sans-serif; color: #243447; background: #f4f6f8; }
+    .container { max-width: 960px; margin: auto; padding: 24px; }
+    header { background: #142b40; color: white; }
+    header h1 { margin: 0; font-size: 2.3rem; }
+    header p { margin: 6px 0; }
+    nav { background: #203e58; }
+    nav .container { display: flex; flex-wrap: wrap; gap: 24px; padding-top: 12px; padding-bottom: 12px; }
+    nav a { color: white; text-decoration: none; }
+    a { color: #075b91; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 3px solid #c48a16; outline-offset: 4px; }
+    section { background: white; border: 1px solid #dce3e9; border-radius: 8px; padding: clamp(18px, 4vw, 32px); margin-bottom: 24px; }
+    h2 { color: #142b40; margin-top: 0; }
+    h3 { color: #203e58; }
+    .video { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #142b40; }
+    footer { text-align: center; color: #536577; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Denis Craig</h1>
+      <p>Computer Science Portfolio</p>
+      <p>Manufacturing Technology | Software Development | Embedded Systems</p>
+    </div>
+  </header>
+  <nav aria-label="Portfolio navigation">
+    <div class="container">
+      <a href="#introduction">Home</a>
+      <a href="#code-review">Code Review</a>
+      <a href="#capstone">Capstone Project</a>
+    </div>
+  </nav>
+  <main class="container">
+    <section id="introduction">
+      <h2>Welcome</h2>
+      <p>I am completing my Bachelor of Science in Computer Science at Southern New Hampshire University. My background in manufacturing and automated equipment testing has shaped my interest in software development and its application to manufacturing process improvements.</p>
+      <p>This portfolio presents my computer science capstone and demonstrates how I applied software development practices to an embedded systems project.</p>
+    </section>
+    <section id="code-review">
+      <h2>Informal Code Review</h2>
+      <p>This review examines the original Raspberry Pi thermostat developed in CS-350 and outlines the planned enhancements to transform it into a solar heating controller. The review establishes the foundation for the three technical enhancements completed during CS-499.</p>
+      <iframe class="video"
+        src="https://www.youtube-nocookie.com/embed/eyYdiiM7jCY"
+        title="CS-499 Solar Heating Controller Code Review"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen loading="lazy"></iframe>
+      <p><a href="https://youtu.be/eyYdiiM7jCY">Watch the code review on YouTube</a> if the embedded player is unavailable.</p>
+    </section>
+    <section id="capstone">
+      <h2>Capstone Project: Solar Heating Controller</h2>
+      <p>The capstone builds upon an existing Python-based thermostat application and adapts it to control supplemental solar heating. The project demonstrates growth in three areas of computer science:</p>
+      <h3>Software Design and Engineering</h3>
+      <p>Modular software architecture and separation of temperature sensing from solar heating control.</p>
+      <h3>Algorithms and Data Structures</h3>
+      <p>Temperature-based staged baffle control, operating schedules, and sensor failure handling.</p>
+      <h3>Databases</h3>
+      <p>SQLite persistence for hourly temperature summaries and operational event logging.</p>
+      <!-- Add original and enhanced artifacts and their narratives here as they are published. -->
+    </section>
+  </main>
+  <footer class="container">
+    <p>Denis Craig | Computer Science Capstone | 2026</p>
+  </footer>
+</body>
+</html>
