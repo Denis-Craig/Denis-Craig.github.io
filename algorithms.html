@@ -1,1 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Algorithms and Data Structures | Denis Craig</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Algorithms and Data Structures</h1>
+            <p>Enhancement Two | Solar Heating Controller</p>
+        </div>
+    </header>
+
+    <nav aria-label="Portfolio navigation">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="index.html#code-review">Code Review</a>
+            <a href="index.html#capstone">Capstone Project</a>
+            <a href="software-design.html">Software Design</a>
+            <a href="algorithms.html" aria-current="page">Algorithms</a>
+            <a href="databases.html">Databases</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>Enhancement Overview</h2>
+
+            <p>The second enhancement focused on improving the stability and reliability of the solar chamber controller through the application of algorithms and data structures. Building upon the modular architecture established during the first enhancement, I incorporated temperature history, hysteresis, daylight scheduling, and additional input validation.</p>
+
+            <div class="artifact-links">
+                <a class="button" href="https://github.com/Denis-Craig/Denis-Craig.github.io/tree/main/artifacts/solar-heating-controller/enhancement-two">View Enhanced Source Code</a>
+                <a class="button" href="artifacts/solar-heating-controller/enhancement-two/4-2%20Milestone%20Three%20DCraig.docx" download>Download Milestone Narrative</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Algorithm and Data Structure Improvements</h2>
+
+            <h3>Moving Averages and Fixed-Size Buffers</h3>
+
+            <p>I improved the baffle control algorithm by incorporating a moving average of the five most recent temperature readings. Using fixed-size buffers prevents unnecessary memory usage while reducing the effects of temporary temperature fluctuations.</p>
+
+            <p>The use of a bounded Python <code>deque</code> allows older readings to be discarded automatically as new readings are added. This maintains a consistent memory requirement regardless of how long the controller operates.</p>
+
+            <h3>Baffle Positioning and Hysteresis</h3>
+
+            <p>I added 5°F hysteresis to prevent the baffles from repeatedly changing positions near the established temperature thresholds. The controller continues to use four simulated baffle positions of 0%, 25%, 50%, and 75%, but now makes more stable decisions based on recent temperature history.</p>
+
+            <h3>Daylight Scheduling</h3>
+
+            <p>I incorporated sunrise and sunset calculations to restrict active solar heating to daylight hours, beginning one hour after sunrise and ending one hour before sunset. This eliminates the need for an additional daylight sensor and automatically adjusts the operating schedule throughout the year.</p>
+
+            <h3>Sensor Failure Tracking and Input Validation</h3>
+
+            <p>I improved reliability by separating sensor-failure tracking into its own class, closing the commanded baffle position after three consecutive invalid readings, and limiting manual temperature settings to a range of 60°F to 85°F. These improvements make the controller more predictable while keeping the individual algorithms easier to test and maintain.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Technique</th>
+                            <th scope="col">Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Fixed-size deque</td>
+                            <td>Retain recent readings with bounded memory usage.</td>
+                        </tr>
+                        <tr>
+                            <td>Moving average</td>
+                            <td>Reduce the influence of temporary temperature fluctuations.</td>
+                        </tr>
+                        <tr>
+                            <td>Hysteresis</td>
+                            <td>Reduce repeated baffle transitions near thresholds.</td>
+                        </tr>
+                        <tr>
+                            <td>Solar scheduling</td>
+                            <td>Restrict heating to calculated daylight operating periods.</td>
+                        </tr>
+                        <tr>
+                            <td>Failure tracking</td>
+                            <td>Distinguish intermittent sensor failures from persistent failures.</td>
+                        </tr>
+                        <tr>
+                            <td>Setpoint validation</td>
+                            <td>Enforce defined operating limits.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Reflection on the Enhancement Process</h2>
+
+            <p>One of the most important lessons from this enhancement was understanding how small temperature fluctuations can affect an automated control system. The original algorithm responded directly to individual sensor readings, which could cause unnecessary baffle movement. Incorporating moving averages and hysteresis helped me understand the balance between responding quickly to temperature changes and maintaining stable operation. I also learned how fixed-size data structures can maintain useful information without allowing memory usage to grow continuously.</p>
+
+            <p>Another challenge was coordinating the different conditions that determine when the baffles should open or close. The controller must consider the indoor setpoint, temperature difference, daylight operating window, and sensor failures. Separating these responsibilities into individual classes made the logic easier to understand and test.</p>
+
+            <p>Developing automated tests was particularly useful because I could verify the algorithms without having the additional temperature sensor connected to the Raspberry Pi.</p>
+        </section>
+
+        <section>
+            <h2>Testing and Validation</h2>
+
+            <p>I developed and executed five Python test scripts to validate the enhanced controller without requiring Raspberry Pi hardware. All tests passed, and the main <code>Thermostat.py</code> program compiled successfully without syntax errors.</p>
+
+            <div class="metrics">
+                <div class="metric">
+                    <span class="metric-value">5</span>
+                    Test scripts
+                </div>
+                <div class="metric">
+                    <span class="metric-value">5°F</span>
+                    Hysteresis
+                </div>
+                <div class="metric">
+                    <span class="metric-value">5</span>
+                    Readings per buffer
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Area</th>
+                            <th scope="col">Validation</th>
+                            <th scope="col">Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Temperature sensing</td>
+                            <td>Fahrenheit conversion and invalid readings</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Baffle control</td>
+                            <td>Moving average, hysteresis, and recovery</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Solar scheduling</td>
+                            <td>Operating windows and boundary conditions</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Sensor failure tracking</td>
+                            <td>Three-failure threshold and reset</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Setpoint limits</td>
+                            <td>60°F minimum and 85°F maximum</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Main application</td>
+                            <td>Python syntax compilation</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note">
+                <strong>Validation scope:</strong> These results demonstrate that the individual algorithms function as expected under the simulated conditions tested. At this milestone, physical testing remained necessary to evaluate the complete system under actual hardware conditions.
+            </div>
+        </section>
+
+        <section>
+            <h2>Course Outcome Alignment</h2>
+
+            <h3>Outcome 3: Computing Solutions and Design Trade-offs</h3>
+
+            <p>This enhancement demonstrates progress toward Outcome 3 by applying algorithms and data structures to improve how the controller responds to changing temperatures. The fixed-size buffers, moving averages, and hysteresis demonstrate how I evaluated the trade-off between responsiveness and stability. The sunrise and sunset calculations also add another condition to the control algorithm without requiring additional hardware.</p>
+
+            <h3>Outcome 4: Computing Practices and Tools</h3>
+
+            <p>The project supports Outcome 4 by applying software development techniques to a practical hardware-control application. Separating the sensor-failure tracking and scheduling functions into individual classes improves maintainability and allows the algorithms to be tested independently.</p>
+        </section>
+
+        <div class="page-navigation">
+            <a class="button" href="software-design.html">Previous: Software Design</a>
+            <a class="button" href="index.html#capstone">Project Overview</a>
+            <a class="button" href="databases.html">Next: Databases</a>
+        </div>
+    </main>
+
+    <footer class="container">
+        <p>Denis Craig | Computer Science Capstone | 2026</p>
+    </footer>
+</body>
+</html>
 
