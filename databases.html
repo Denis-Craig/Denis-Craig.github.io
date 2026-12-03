@@ -1,1 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Databases | Denis Craig</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Databases</h1>
+            <p>Enhancement Three | Solar Heating Controller</p>
+        </div>
+    </header>
+
+    <nav aria-label="Portfolio navigation">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="index.html#code-review">Code Review</a>
+            <a href="index.html#capstone">Capstone Project</a>
+            <a href="software-design.html">Software Design</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="databases.html" aria-current="page">Databases</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>Enhancement Overview</h2>
+
+            <p>The final enhancement focused on collecting and retaining historical temperature data to support the evaluation of solar heating performance. I selected SQLite because it provides a lightweight relational database that can operate on the Raspberry Pi without requiring a separate database server.</p>
+
+            <p>Building upon the previous enhancements, I incorporated an additional outdoor temperature sensor, hourly temperature aggregation, and system event logging.</p>
+
+            <div class="artifact-links">
+                <a class="button" href="https://github.com/Denis-Craig/Denis-Craig.github.io/tree/main/artifacts/solar-heating-controller/enhancement-three">View Enhanced Source Code</a>
+                <a class="button" href="artifacts/solar-heating-controller/enhancement-three/5-2%20Milestone%20Four%20DCraig.docx" download>Download Milestone Narrative</a>
+                <a class="button" href="artifacts/solar-heating-controller/enhancement-three/data/solar_history.db" download>Download SQLite Database</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Database Design and Implementation</h2>
+
+            <h3>Temperature Monitoring and Aggregation</h3>
+
+            <p>During development, I decided to incorporate a third temperature sensor to monitor outdoor temperatures. All three sensors are sampled at approximately 60-second intervals, regardless of whether solar heating is enabled. The minimum, maximum, average, and valid sample count for each sensor are calculated and stored hourly.</p>
+
+            <p>Collecting temperatures outside the solar operating schedule provides additional information that could help identify unintended heat transfer between the home and the chamber.</p>
+
+            <div class="metrics">
+                <div class="metric">
+                    <span class="metric-value">3</span>
+                    Temperature sensors
+                </div>
+                <div class="metric">
+                    <span class="metric-value">60s</span>
+                    Approximate sampling interval
+                </div>
+                <div class="metric">
+                    <span class="metric-value">1hr</span>
+                    Reporting interval
+                </div>
+            </div>
+
+            <h3>Relational Database Structure</h3>
+
+            <p>The database separates historical temperature statistics from operational events. This allows temperature trends to be evaluated independently while retaining information about changes in controller behavior.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Data Category</th>
+                            <th scope="col">Stored Information</th>
+                            <th scope="col">Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Temperature history</td>
+                            <td>Hourly minimum, maximum, average, and valid sample count</td>
+                            <td>Evaluate historical temperature trends and sensor reliability.</td>
+                        </tr>
+                        <tr>
+                            <td>Application events</td>
+                            <td>State changes, setpoint adjustments, sensor failures, and recovery</td>
+                            <td>Support troubleshooting and analysis of system behavior.</td>
+                        </tr>
+                        <tr>
+                            <td>Optional diagnostic events</td>
+                            <td>Baffle position changes</td>
+                            <td>Provide additional information when troubleshooting is enabled.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Partial-Hour Record Merging</h3>
+
+            <p>Weighted averages are used to merge partial-hour records when the application is restarted within the same reporting period. This preserves the contribution of previously collected samples without treating averages calculated from different sample counts as equally weighted.</p>
+
+            <p>Storing hourly statistics instead of individual temperature readings reduces database growth while retaining meaningful historical information.</p>
+
+            <h3>Security, Integrity, and Reliability</h3>
+
+            <p>Parameterized SQL statements, unique constraints, and exception handling were incorporated to improve database security, integrity, and application reliability.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Technique</th>
+                            <th scope="col">Benefit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Parameterized SQL</td>
+                            <td>Separates data values from SQL instructions and mitigates SQL injection risks.</td>
+                        </tr>
+                        <tr>
+                            <td>Unique constraints</td>
+                            <td>Prevent duplicate hourly records.</td>
+                        </tr>
+                        <tr>
+                            <td>Weighted record merging</td>
+                            <td>Preserves accurate aggregate statistics across application restarts.</td>
+                        </tr>
+                        <tr>
+                            <td>Exception handling</td>
+                            <td>Allows controller operation to continue when database operations encounter failures.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Reflection on the Enhancement Process</h2>
+
+            <p>One of the more interesting aspects of this enhancement was determining what information to retain and how frequently it should be stored. Rather than recording every temperature reading, I chose to calculate hourly statistics that provide useful historical information without unnecessarily increasing the size of the database. I also learned how weighted averages could be used to merge partial-hour records when the application is restarted within the same reporting period.</p>
+
+            <p>The greatest challenges occurred when deploying the enhanced application to the Raspberry Pi. These included installing additional Python dependencies, resolving hardware access permissions, and addressing communication issues with the two new temperature sensors. Although both sensors occasionally failed to return valid readings, the software successfully identified these failures, recorded them in the database, and continued collecting valid readings from the remaining sensors.</p>
+
+            <p>After resolving the initial issues, I allowed the Raspberry Pi to run independently overnight. Reviewing the historical data the following morning demonstrated that the database was functioning as intended. It also revealed differences in temperature measurements between the sensor types, despite their close proximity to one another.</p>
+
+            <p>This reinforced the importance of testing software on its intended hardware and demonstrated how historical data can be used to identify potential issues and guide future improvements.</p>
+        </section>
+
+        <section>
+            <h2>Testing and Validation</h2>
+
+            <p>The enhancement was validated through automated testing and operation on the Raspberry Pi. All seven test scripts passed, including regression tests for functionality implemented during the previous milestones. The application was also operated overnight to verify continuous temperature monitoring, database persistence, and recovery from intermittent sensor failures.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Validation Test</th>
+                            <th scope="col">Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Database initialization and record storage</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Temperature aggregation and hourly reporting</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Partial-hour record merging</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Daylight saving time handling</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>State change and consolidated setpoint logging</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Sensor failure detection and recovery</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Orderly shutdown and data preservation</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Database persistence following Raspberry Pi restart</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Overnight continuous operation</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Previous milestone regression tests</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Hardware Testing Results</h3>
+
+            <p>During five consecutive hourly reporting periods, each temperature sensor was expected to return 300 readings. All three sensors were positioned within approximately two inches of one another for testing.</p>
+
+            <div class="metrics">
+                <div class="metric">
+                    <span class="metric-value">100%</span>
+                    Indoor sensor success rate
+                </div>
+                <div class="metric">
+                    <span class="metric-value">98%</span>
+                    Chamber sensor success rate
+                </div>
+                <div class="metric">
+                    <span class="metric-value">97%</span>
+                    Outdoor sensor success rate
+                </div>
+            </div>
+
+            <p>These results demonstrate the ability of the application to maintain historical data collection despite intermittent sensor communication failures.</p>
+
+            <div class="note">
+                <strong>Validation scope:</strong> Temperature monitoring, database operations, event logging, and application reliability were evaluated on the Raspberry Pi. Physical baffle actuation and actual solar heating performance remain untested.
+            </div>
+        </section>
+
+        <section>
+            <h2>Course Outcome Alignment</h2>
+
+            <h3>Outcome 3: Computing Solutions and Design Trade-offs</h3>
+
+            <p>This outcome was addressed through hourly temperature aggregation and the use of weighted averages when merging partial-hour records. I considered the trade-offs between storing individual temperature readings and hourly statistics, ultimately choosing hourly aggregation to reduce database growth while retaining meaningful historical information.</p>
+
+            <h3>Outcome 4: Computing Practices and Tools</h3>
+
+            <p>I demonstrated this outcome through relational database design, SQL operations, and Python integration to collect historical data that can be used to evaluate system performance. Adding a third temperature sensor and successfully validating database operations on the Raspberry Pi further demonstrated the practical value of the enhanced artifact.</p>
+
+            <h3>Outcome 5: Security Mindset</h3>
+
+            <p>This outcome was addressed through the use of parameterized SQL statements to mitigate SQL injection risks, database constraints to maintain data integrity, and exception handling to allow the controller to remain operational during database failures.</p>
+        </section>
+
+        <div class="page-navigation">
+            <a class="button" href="algorithms.html">Previous: Algorithms and Data Structures</a>
+            <a class="button" href="index.html#capstone">Back to Project Overview</a>
+        </div>
+    </main>
+
+    <footer class="container">
+        <p>Denis Craig | Computer Science Capstone | 2026</p>
+    </footer>
+</body>
+</html>
 
