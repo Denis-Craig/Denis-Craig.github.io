@@ -1,1 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Software Design and Engineering | Denis Craig</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Software Design and Engineering</h1>
+            <p>Enhancement One | Solar Heating Controller</p>
+        </div>
+    </header>
+
+    <nav aria-label="Portfolio navigation">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="index.html#code-review">Code Review</a>
+            <a href="index.html#capstone">Capstone Project</a>
+            <a href="software-design.html" aria-current="page">Software Design</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="databases.html">Databases</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>Enhancement Overview</h2>
+
+            <p>The first enhancement focused on transforming the existing thermostat into a modular solar chamber controller. Rather than simply extending the original application with additional code, I reorganized its responsibilities to improve maintainability, testability, and reliability.</p>
+
+            <div class="artifact-links">
+                <a class="button" href="https://github.com/Denis-Craig/Denis-Craig.github.io/tree/main/artifacts/solar-heating-controller/enhancement-one">View Enhanced Source Code</a>
+                <a class="button" href="https://github.com/Denis-Craig/Denis-Craig.github.io/tree/main/artifacts/solar-heating-controller/original">View Original Source Code</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Software Design Improvements</h2>
+
+            <p>The enhancement replaces the original heat and cool workflow with an off and on solar controller. A dedicated <code>SolarController</code> class calculates a commanded baffle position of 0%, 25%, 50%, or 75% from the difference between chamber and indoor temperatures. A <code>TemperatureSensor</code> class handles Fahrenheit conversion, non-finite readings, and sensor communication exceptions. This separation gives each class one clear responsibility and makes the decision rules independently testable.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Component</th>
+                            <th scope="col">Responsibility</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>TemperatureMachine</code></td>
+                            <td>Application state and hardware coordination</td>
+                        </tr>
+                        <tr>
+                            <td><code>SolarController</code></td>
+                            <td>Temperature comparisons and baffle positioning decisions</td>
+                        </tr>
+                        <tr>
+                            <td><code>TemperatureSensor</code></td>
+                            <td>Temperature conversion and sensor error handling</td>
+                        </tr>
+                        <tr>
+                            <td><code>ManagedDisplay</code></td>
+                            <td>LCD initialization, display updates, and cleanup</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Operational Feedback</h3>
+
+            <p>The enhanced controller also improves operational feedback. The red LED indicates that solar heating is enabled, and the blue LED indicates a commanded open baffle position. The LCD alternates between the indoor temperature and solar-controller status. The program now reports serial status every 60 seconds regardless of whether solar heating is enabled, allowing a monitoring system to distinguish a disabled controller from a missing report.</p>
+
+            <h3>Reliability and Design Trade-offs</h3>
+
+            <p>The three-consecutive-missing-readings rule illustrates a deliberate trade-off. Closing the baffles after the first failed reading could unnecessarily interrupt heating because DHT22 readings can fail transiently. Retaining the current baffle position for two failed scheduled readings avoids reacting to a single intermittent failure, while the third failure invokes the controller's disabled path and commands the baffles to close.</p>
+        </section>
+
+        <section>
+            <h2>Reflection on the Enhancement Process</h2>
+
+            <p>The most important lesson from this enhancement was that control logic and hardware access should not be mixed in the same methods. Moving baffle decisions into <code>SolarController</code> and sensor conversion into <code>TemperatureSensor</code> made the main state machine easier to read and made it possible to validate key behavior without powering on the Raspberry Pi. I also learned that a successful syntax check does not establish runtime correctness. The focused tests exposed the need to handle non-finite sensor values as well as exceptions.</p>
+
+            <p>A challenge was designing sensor-failure behavior that does not overreact to one invalid reading while still protecting the system. The retry counter and fail-safe disable path address that concern. Another challenge was keeping the documentation aligned with the enhanced design. I reduced outdated comments, renamed the program as a Solar Chamber Controller, grouped imports, and retained comments that clarify design decisions or hardware purposes.</p>
+        </section>
+
+        <section>
+            <h2>Testing and Validation</h2>
+
+            <p>The following focused tests were run against the enhanced modules. The results provide repeatable evidence of software behavior that does not require Raspberry Pi hardware.</p>
+
+            <div class="metrics">
+                <div class="metric">
+                    <span class="metric-value">2</span>
+                    Test scripts
+                </div>
+                <div class="metric">
+                    <span class="metric-value">8</span>
+                    Solar control test cases
+                </div>
+                <div class="metric">
+                    <span class="metric-value">100%</span>
+                    Reported test pass rate
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Area</th>
+                            <th scope="col">Validation</th>
+                            <th scope="col">Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Temperature conversion</td>
+                            <td>20°C mock reading converts to 68.0°F.</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Invalid reading handling</td>
+                            <td>NaN and OSError conditions return None.</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                        <tr>
+                            <td>Solar controller</td>
+                            <td>Eight cases cover disabled operation, setpoint, thresholds, and missing readings.</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note">
+                <strong>Validation scope:</strong> At this stage of development, testing established the behavior of the independent software modules. Physical baffle actuation and complete hardware integration remained outside the validated scope.
+            </div>
+        </section>
+
+        <section>
+            <h2>Course Outcome Alignment</h2>
+
+            <h3>Outcome 3: Computing Solutions and Design Trade-offs</h3>
+
+            <p>The enhancement supports this outcome through explicit temperature thresholds, reviewable decision rules, and consideration of the trade-offs associated with intermittent sensor failures.</p>
+
+            <h3>Outcome 4: Computing Practices and Tools</h3>
+
+            <p>The artifact applies encapsulation through separate controller and sensor classes, uses a state machine to represent controller state, and incorporates focused test scripts for temperature handling and baffle-position decisions. These techniques produce a more maintainable application that addresses a practical control-system objective.</p>
+        </section>
+
+        <div class="page-navigation">
+            <a class="button" href="index.html#capstone">Back to Project Overview</a>
+            <a class="button" href="algorithms.html">Next: Algorithms and Data Structures</a>
+        </div>
+    </main>
+
+    <footer class="container">
+        <p>Denis Craig | Computer Science Capstone | 2026</p>
+    </footer>
+</body>
+</html>
 
