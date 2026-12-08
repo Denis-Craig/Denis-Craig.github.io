@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Databases | Denis Craig</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
     <header>
@@ -17,8 +17,9 @@
     <nav aria-label="Portfolio navigation">
         <div class="container">
             <a href="index.html">Home</a>
-            <a href="index.html#code-review">Code Review</a>
-            <a href="index.html#capstone">Capstone Project</a>
+            <a href="code-review.html">Code Review</a>
+            <a href="capstone.html">Capstone</a>
+            <a href="outcomes.html">Course Outcomes</a>
             <a href="software-design.html">Software Design</a>
             <a href="algorithms.html">Algorithms</a>
             <a href="databases.html" aria-current="page">Databases</a>
@@ -233,25 +234,11 @@
             </div>
         </section>
 
-        <section>
-            <h2>Course Outcome Alignment</h2>
-
-            <h3>Outcome 3: Computing Solutions and Design Trade-offs</h3>
-
-            <p>This outcome was addressed through hourly temperature aggregation and the use of weighted averages when merging partial-hour records. I considered the trade-offs between storing individual temperature readings and hourly statistics, ultimately choosing hourly aggregation to reduce database growth while retaining meaningful historical information.</p>
-
-            <h3>Outcome 4: Computing Practices and Tools</h3>
-
-            <p>I demonstrated this outcome through relational database design, SQL operations, and Python integration to collect historical data that can be used to evaluate system performance. Adding a third temperature sensor and successfully validating database operations on the Raspberry Pi further demonstrated the practical value of the enhanced artifact.</p>
-
-            <h3>Outcome 5: Security Mindset</h3>
-
-            <p>This outcome was addressed through the use of parameterized SQL statements to mitigate SQL injection risks, database constraints to maintain data integrity, and exception handling to allow the controller to remain operational during database failures.</p>
-        </section>
+        <p><a href="outcomes.html">View related course outcome evidence</a></p>
 
         <div class="page-navigation">
             <a class="button" href="algorithms.html">Previous: Algorithms and Data Structures</a>
-            <a class="button" href="index.html#capstone">Back to Project Overview</a>
+            <a class="button" href="capstone.html">Back to Project Overview</a>
         </div>
     </main>
 

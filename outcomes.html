@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Course Outcomes | Denis Craig</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+    <header><div class="container">
+        <h1>Course Outcomes</h1>
+        <p>CS-499 Final Project Rubric</p>
+    </div></header>
+    <nav aria-label="Portfolio navigation">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="code-review.html">Code Review</a>
+            <a href="capstone.html">Capstone</a>
+            <a href="outcomes.html" aria-current="page">Course Outcomes</a>
+            <a href="software-design.html">Software Design</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="databases.html">Databases</a>
+        </div>
+    </nav>
+    <main class="container">
+<section><h2>Course Outcome Evidence</h2><p>The five CS-499 outcomes below connect the final project rubric to specific portfolio evidence. Each outcome is worth 20% of the rubric.</p></section>
+<section id="outcome-1"><h2>Outcome 1: Collaboration and decision making</h2><p><strong>Employ strategies for building collaborative environments that enable diverse audiences to support organizational decision making in the field of computer science</strong></p><p>The informal code review explains the baseline, identifies improvement opportunities, and communicates planned changes before implementation. The modular design and contextual comments make responsibilities clear to future maintainers. The validation results provide evidence that a stakeholder can use to decide whether the controller is ready for further hardware integration. This individual project demonstrates review and communication practices; it does not claim that a team review occurred.</p><p><strong>Supporting evidence:</strong> <a href="code-review.html">Code Review</a> | <a href="software-design.html">Software Design</a> | <a href="databases.html">Databases</a></p></section>
+<section id="outcome-2"><h2>Outcome 2: Professional communication</h2><p><strong>Design, develop, and deliver professional-quality oral, written, and visual communications that are coherent, technically sound, and appropriately adapted to specific audiences and contexts</strong></p><p>The narrated code review, milestone narratives, component tables, and validation summaries communicate the same project at different levels of technical detail. The portfolio distinguishes tested functionality from future work and provides source code for technical readers.</p><p><strong>Supporting evidence:</strong> <a href="code-review.html">Code Review</a> | <a href="capstone.html">Capstone</a> | <a href="databases.html">Databases</a></p></section>
+<section id="outcome-3"><h2>Outcome 3: Computing solutions and trade-offs</h2><p><strong>Design and evaluate computing solutions that solve a given problem using algorithmic principles and computer science practices and standards appropriate to its solution, while managing the trade-offs involved in design choices</strong></p><p>The controller uses explicit thresholds and a three-reading failure rule to balance availability and safety. Five-reading bounded buffers and hysteresis trade some responsiveness for stability. Hourly aggregation and weighted merging balance storage growth against historical detail and accuracy across restarts.</p><p><strong>Supporting evidence:</strong> <a href="software-design.html">Software Design</a> | <a href="algorithms.html">Algorithms</a> | <a href="databases.html">Databases</a></p></section>
+<section id="outcome-4"><h2>Outcome 4: Computing practices and tools</h2><p><strong>Demonstrate an ability to use well-founded and innovative techniques, skills, and tools in computing practices for the purpose of implementing computer solutions that deliver value and accomplish industry-specific goals</strong></p><p>The work progressed through modular Python classes, independent tests, algorithm refinement, SQLite integration and Raspberry Pi validation. Seven final test scripts and overnight operation were reported in the final milestone. These practices support maintainability, troubleshooting and future evaluation of a practical automated control system.</p><p><strong>Supporting evidence:</strong> <a href="software-design.html">Software Design</a> | <a href="algorithms.html">Algorithms</a> | <a href="databases.html">Databases</a></p></section>
+<section id="outcome-5"><h2>Outcome 5: Security mindset</h2><p><strong>Develop a security mindset that anticipates adversarial exploits in software architecture and designs to expose potential vulnerabilities, mitigate design flaws, and ensure privacy and enhanced security of data and resources</strong></p><p>Non-finite sensor inputs are rejected, setpoints are bounded, and repeated invalid readings command a safe closed position. Parameterized SQL separates values from instructions, unique constraints protect data integrity, and exception handling helps maintain operation during database failures. These are defensive design measures, not a comprehensive security audit; future deployment should also consider access control and protection of historical data.</p><p><strong>Supporting evidence:</strong> <a href="software-design.html">Software Design</a> | <a href="algorithms.html">Algorithms</a> | <a href="databases.html">Databases</a></p></section>
+    </main>
+    <footer class="container"><p>Denis Craig | Computer Science Portfolio | 2026</p><p><a href="https://github.com/Denis-Craig">GitHub Profile</a></p></footer>
+</body>
+</html>

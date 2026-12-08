@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Denis Craig's professional computer science portfolio, featuring embedded systems, software engineering, algorithms, and database development.">
     <title>Denis Craig | Computer Science Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
     <header>
@@ -19,8 +19,9 @@
     <nav aria-label="Portfolio navigation">
         <div class="container">
             <a href="index.html" aria-current="page">Home</a>
-            <a href="#code-review">Code Review</a>
-            <a href="#capstone">Capstone Project</a>
+            <a href="code-review.html">Code Review</a>
+            <a href="capstone.html">Capstone</a>
+            <a href="outcomes.html">Course Outcomes</a>
             <a href="software-design.html">Software Design</a>
             <a href="algorithms.html">Algorithms</a>
             <a href="databases.html">Databases</a>
@@ -29,122 +30,28 @@
 
     <main class="container">
         <section id="introduction">
-            <h2>Welcome</h2>
+            <h2>Professional Self-Assessment</h2>
 
             <p>I am completing my Bachelor of Science in Computer Science at Southern New Hampshire University. My background in manufacturing and automated equipment testing has shaped my interest in software development and its application to manufacturing process improvements.</p>
 
             <p>This portfolio demonstrates my growth throughout the computer science program and my ability to apply software engineering principles to practical problems involving hardware, automation, and data collection.</p>
 
-            <!-- Replace this introduction with the professional self-assessment. -->
+            <p>My coursework has strengthened my ability to translate a practical problem into software requirements, evaluate alternative designs, and validate an implementation. The solar heating controller illustrates how these skills work together: I began with an embedded thermostat and progressively improved its architecture, decision algorithms, and persistent data collection.</p>
+            <h3>Collaboration and Communication</h3>
+            <p>My manufacturing background has reinforced the importance of communicating technical information in a form that supports decisions. In this portfolio, the informal code review establishes the original design and explains the intended improvements. The milestone narratives, documentation, and test results make the implementation and its limitations understandable to both technical readers and stakeholders. Clear interfaces and purposeful comments also make the source easier for another developer to maintain.</p>
+            <h3>Software Engineering, Algorithms, and Databases</h3>
+            <p>I learned to separate hardware interaction from control logic so individual components could be tested independently. Using bounded buffers, moving averages, and hysteresis helped me manage the trade-off between responsiveness and stability. Integrating SQLite extended the controller beyond immediate decisions by retaining historical information for future analysis. These enhancements demonstrate how software architecture, algorithms, and data management can support a common engineering goal.</p>
+            <h3>Security and Reliability</h3>
+            <p>I have developed a greater appreciation for defensive programming and the need to anticipate failures before deployment. Validating sensor readings and setpoints, handling persistent sensor failures, and using parameterized SQL and database constraints are examples of applying that mindset. Hardware validation also reminded me that successful software tests do not eliminate the need to evaluate behavior in the intended environment.</p>
+            <h3>Professional Direction</h3>
+            <p>I intend to apply these skills to manufacturing technology, automation, embedded systems, and process improvement. This portfolio demonstrates my ability to combine practical equipment experience with computer science principles, while recognizing the importance of continued testing, maintainability, and professional communication.</p>
         </section>
 
-        <section id="code-review">
-            <h2>Informal Code Review</h2>
+        
 
-            <p>This code review was completed before beginning the capstone enhancements. It examines the existing functionality of the original Raspberry Pi thermostat, identifies opportunities for improvement, and outlines the planned enhancements in software design and engineering, algorithms and data structures, and databases.</p>
+        
 
-            <iframe class="video"
-                src="https://www.youtube-nocookie.com/embed/eyYdiiM7jCY"
-                title="CS-499 Solar Heating Controller Code Review"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                loading="lazy">
-            </iframe>
-
-            <p><a href="https://youtu.be/eyYdiiM7jCY">Watch the code review on YouTube</a> if the embedded player is unavailable.</p>
-        </section>
-
-        <section id="capstone">
-            <h2>Capstone Project: Solar Heating Controller</h2>
-
-            <p class="subtitle">CS-499 Computer Science Capstone | Southern New Hampshire University | 2026</p>
-
-            <h3>Project Overview</h3>
-
-            <p>The original artifact was a Python thermostat prototype created during CS-350: Emerging Systems Architectures and Technologies. The application was developed for a Raspberry Pi test circuit and used a three-state off, heat, and cool state machine, a single indoor temperature sensor, LEDs, an LCD, buttons, and serial communication.</p>
-
-            <p>I selected this artifact because it provided an opportunity to combine my experience with electronic equipment and automated testing with the software development skills I acquired throughout the computer science program. The existing application provided a foundation for demonstrating improvements in software architecture, control algorithms, data processing, and database integration.</p>
-
-            <p>The objective of the capstone was to transform the thermostat into a controller for a supplemental solar heating chamber. The enhanced application evaluates indoor and chamber temperatures to determine a commanded baffle position while considering the indoor temperature setpoint, daylight operating schedule, and sensor reliability. Historical temperature data and operational events are recorded to support future evaluation of system performance.</p>
-
-            <div class="metrics">
-                <div class="metric">
-                    <span class="metric-value">3</span>
-                    Technical enhancements
-                </div>
-                <div class="metric">
-                    <span class="metric-value">3</span>
-                    Temperature sensors
-                </div>
-                <div class="metric">
-                    <span class="metric-value">7</span>
-                    Final test scripts
-                </div>
-            </div>
-
-            <h3>Original Artifact</h3>
-
-            <p>The original thermostat source code is preserved as a baseline for evaluating the improvements made throughout the capstone. Each subsequent version is retained separately to demonstrate the progression of the application.</p>
-
-            <div class="artifact-links">
-                <a class="button" href="https://github.com/Denis-Craig/Denis-Craig.github.io/blob/main/artifacts/solar-heating-controller/original/Thermostat.py">View Original Source Code</a>
-                <a class="button" href="artifacts/solar-heating-controller/original/Thermostat.py" download>Download Original Source</a>
-            </div>
-
-            <h3>Project Enhancements</h3>
-
-            <p>Each enhancement builds upon the preceding version of the application. The following pages describe the technical improvements, design decisions, challenges, lessons learned, validation results, and alignment with the computer science course outcomes.</p>
-
-            <div class="card-grid">
-                <article class="card">
-                    <span class="card-number">01</span>
-                    <h3>Software Design and Engineering</h3>
-
-                    <p>Modular architecture, separation of responsibilities, dual temperature sensors, improved error handling, and independent software testing.</p>
-
-                    <a class="button" href="software-design.html">Explore Enhancement One</a>
-                </article>
-
-                <article class="card">
-                    <span class="card-number">02</span>
-                    <h3>Algorithms and Data Structures</h3>
-
-                    <p>Fixed-size temperature buffers, moving averages, hysteresis, daylight scheduling, sensor failure tracking, and setpoint validation.</p>
-
-                    <a class="button" href="algorithms.html">Explore Enhancement Two</a>
-                </article>
-
-                <article class="card">
-                    <span class="card-number">03</span>
-                    <h3>Databases</h3>
-
-                    <p>SQLite integration, hourly temperature aggregation, weighted averages, event logging, data integrity, and Raspberry Pi hardware validation.</p>
-
-                    <a class="button" href="databases.html">Explore Enhancement Three</a>
-                </article>
-            </div>
-        </section>
-
-        <section id="conclusion">
-            <h2>Project Conclusion</h2>
-
-            <p>Through the three milestone enhancements, I transformed a basic thermostat prototype into a solar chamber controller with improved software design, control algorithms, and historical data collection. Separating the application into independent classes improved maintainability and allowed individual components to be tested without requiring the complete hardware configuration.</p>
-
-            <p>The addition of moving averages, hysteresis, and daylight scheduling demonstrated how algorithms and data structures can improve the stability and reliability of an automated control system. The SQLite database provides a foundation for evaluating system performance while balancing the amount of information retained against database growth.</p>
-
-            <p>Testing progressed from independent software tests to continuous operation on the Raspberry Pi. All seven test scripts passed during the final milestone, and overnight operation demonstrated successful temperature monitoring, database persistence, and continued data collection despite intermittent sensor failures.</p>
-
-            <p>This project allowed me to apply concepts from several computer science courses while developing a practical solution that I intend to continue improving beyond the completion of this program.</p>
-
-            <div class="note">
-                <strong>Future development:</strong> Physical baffle actuation, installation of the solar heating chamber, and evaluation of actual heating performance remain future objectives. The current artifact provides the software foundation and historical data collection capabilities necessary to support those activities.
-            </div>
-
-            <div class="artifact-links">
-                <a class="button" href="https://github.com/Denis-Craig/Denis-Craig.github.io">View Complete Portfolio Repository</a>
-            </div>
-        </section>
+        <section><h2>Explore the Portfolio</h2><div class="card-grid"><article class="card"><h3>Code Review</h3><p>Review the original artifact and planned improvements.</p><a class="button" href="code-review.html">Explore Code Review</a></article><article class="card"><h3>Capstone Project</h3><p>Explore the solar heating controller and all three enhancements.</p><a class="button" href="capstone.html">Explore Capstone Project</a></article><article class="card"><h3>Course Outcomes</h3><p>Review evidence mapped to all five CS-499 outcomes.</p><a class="button" href="outcomes.html">Explore Course Outcomes</a></article></div></section>
     </main>
 
     <footer class="container">

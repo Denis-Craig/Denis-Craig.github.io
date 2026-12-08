@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Capstone Project | Denis Craig</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+    <header><div class="container">
+        <h1>Capstone Project</h1>
+        <p>Solar Heating Controller | CS-499</p>
+    </div></header>
+    <nav aria-label="Portfolio navigation">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="code-review.html">Code Review</a>
+            <a href="capstone.html" aria-current="page">Capstone</a>
+            <a href="outcomes.html">Course Outcomes</a>
+            <a href="software-design.html">Software Design</a>
+            <a href="algorithms.html">Algorithms</a>
+            <a href="databases.html">Databases</a>
+        </div>
+    </nav>
+    <main class="container">
+<section id="capstone">
+            <h2>Capstone Project: Solar Heating Controller</h2>
+
+            <p class="subtitle">CS-499 Computer Science Capstone | Southern New Hampshire University | 2026</p>
+
+            <h3>Project Overview</h3>
+
+            <p>The original artifact was a Python thermostat prototype created during CS-350: Emerging Systems Architectures and Technologies. The application was developed for a Raspberry Pi test circuit and used a three-state off, heat, and cool state machine, a single indoor temperature sensor, LEDs, an LCD, buttons, and serial communication.</p>
+
+            <p>I selected this artifact because it provided an opportunity to combine my experience with electronic equipment and automated testing with the software development skills I acquired throughout the computer science program. The existing application provided a foundation for demonstrating improvements in software architecture, control algorithms, data processing, and database integration.</p>
+
+            <p>The objective of the capstone was to transform the thermostat into a controller for a supplemental solar heating chamber. The enhanced application evaluates indoor and chamber temperatures to determine a commanded baffle position while considering the indoor temperature setpoint, daylight operating schedule, and sensor reliability. Historical temperature data and operational events are recorded to support future evaluation of system performance.</p>
+
+            <div class="metrics">
+                <div class="metric">
+                    <span class="metric-value">3</span>
+                    Technical enhancements
+                </div>
+                <div class="metric">
+                    <span class="metric-value">3</span>
+                    Temperature sensors
+                </div>
+                <div class="metric">
+                    <span class="metric-value">7</span>
+                    Final test scripts
+                </div>
+            </div>
+
+            <h3>Original Artifact</h3>
+
+            <p>The original thermostat source code is preserved as a baseline for evaluating the improvements made throughout the capstone. Each subsequent version is retained separately to demonstrate the progression of the application.</p>
+
+            <div class="artifact-links">
+                <a class="button" href="https://github.com/Denis-Craig/Denis-Craig.github.io/blob/main/artifacts/solar-heating-controller/original/Thermostat.py">View Original Source Code</a>
+                <a class="button" href="artifacts/solar-heating-controller/original/Thermostat.py" download>Download Original Source</a>
+            </div>
+
+            <h3>Project Enhancements</h3>
+
+            <p>Each enhancement builds upon the preceding version of the application. The following pages describe the technical improvements, design decisions, challenges, lessons learned, validation results, and alignment with the computer science course outcomes.</p>
+
+            <div class="card-grid">
+                <article class="card">
+                    <span class="card-number">01</span>
+                    <h3>Software Design and Engineering</h3>
+
+                    <p>Modular architecture, separation of responsibilities, dual temperature sensors, improved error handling, and independent software testing.</p>
+
+                    <a class="button" href="software-design.html">Explore Enhancement One</a>
+                </article>
+
+                <article class="card">
+                    <span class="card-number">02</span>
+                    <h3>Algorithms and Data Structures</h3>
+
+                    <p>Fixed-size temperature buffers, moving averages, hysteresis, daylight scheduling, sensor failure tracking, and setpoint validation.</p>
+
+                    <a class="button" href="algorithms.html">Explore Enhancement Two</a>
+                </article>
+
+                <article class="card">
+                    <span class="card-number">03</span>
+                    <h3>Databases</h3>
+
+                    <p>SQLite integration, hourly temperature aggregation, weighted averages, event logging, data integrity, and Raspberry Pi hardware validation.</p>
+
+                    <a class="button" href="databases.html">Explore Enhancement Three</a>
+                </article>
+            </div>
+        </section><section id="conclusion">
+            <h2>Project Conclusion</h2>
+
+            <p>Through the three milestone enhancements, I transformed a basic thermostat prototype into a solar chamber controller with improved software design, control algorithms, and historical data collection. Separating the application into independent classes improved maintainability and allowed individual components to be tested without requiring the complete hardware configuration.</p>
+
+            <p>The addition of moving averages, hysteresis, and daylight scheduling demonstrated how algorithms and data structures can improve the stability and reliability of an automated control system. The SQLite database provides a foundation for evaluating system performance while balancing the amount of information retained against database growth.</p>
+
+            <p>Testing progressed from independent software tests to continuous operation on the Raspberry Pi. All seven test scripts passed during the final milestone, and overnight operation demonstrated successful temperature monitoring, database persistence, and continued data collection despite intermittent sensor failures.</p>
+
+            <p>This project allowed me to apply concepts from several computer science courses while developing a practical solution that I intend to continue improving beyond the completion of this program.</p>
+
+            <div class="note">
+                <strong>Future development:</strong> Physical baffle actuation, installation of the solar heating chamber, and evaluation of actual heating performance remain future objectives. The current artifact provides the software foundation and historical data collection capabilities necessary to support those activities.
+            </div>
+
+            <div class="artifact-links">
+                <a class="button" href="https://github.com/Denis-Craig/Denis-Craig.github.io">View Complete Portfolio Repository</a>
+            </div>
+        </section>
+    </main>
+    <footer class="container"><p>Denis Craig | Computer Science Portfolio | 2026</p><p><a href="https://github.com/Denis-Craig">GitHub Profile</a></p></footer>
+</body>
+</html>

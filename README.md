@@ -17,6 +17,8 @@ in CS-350 into a solar heating chamber controller. The application incorporates
 modular software architecture, temperature-based control algorithms, sensor
 validation, daylight scheduling, and historical data collection.
 
+[Capstone Overview](https://denis-craig.github.io/capstone.html) | [Code Review](https://denis-craig.github.io/code-review.html) | [Course Outcomes](https://denis-craig.github.io/outcomes.html)
+
 ### Project Enhancements
 
 | Enhancement | Technical Focus |
@@ -43,6 +45,9 @@ validation, daylight scheduling, and historical data collection.
 ```text
 .
 ├── index.html
+├── code-review.html
+├── capstone.html
+├── outcomes.html
 ├── styles.css
 ├── software-design.html
 ├── algorithms.html
